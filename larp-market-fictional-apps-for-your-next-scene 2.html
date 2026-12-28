@@ -1,0 +1,250 @@
+<!-- height: 820; width: 1280 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LARP Market — fictional apps for your next scene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080d;--pan:#0e1219;--pan2:#131826;--line:#1c2334;--txt:#e9edf7;--dim:#8b95ad;--acc:#6ee7a8;--vio:#7c5cff;--cy:#22d3ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 380px at 15% -5%,rgba(124,92,255,.18),transparent 60%),radial-gradient(600px 340px at 90% 0%,rgba(34,211,238,.12),transparent 60%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative}
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,8,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid #171d2b}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-family:Sora;font-weight:800;letter-spacing:-.02em;font-size:15px}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--vio),var(--cy));display:grid;place-items:center;font-style:normal;font-size:13px;color:#07080d;font-weight:800}
+.nlink{display:flex;gap:18px;margin-left:10px;font-size:13.5px;color:#9aa4bb}
+.nlink a:hover{color:#fff}
+.sp{flex:1}
+.tg{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13.5px;box-shadow:0 8px 22px -10px #2aabee;white-space:nowrap}
+.tg:hover{filter:brightness(1.08)}
+.hero{padding:44px 0 8px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font-family:Sora;font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.03em;margin:10px 0 12px}
+.sub{color:var(--dim);font-size:15px;max-width:560px;margin:0}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 14px}
+input.search,select{background:var(--pan);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:11px 13px;font-size:13.5px;font-family:inherit;outline:none}
+input.search{flex:1;min-width:210px}
+input.search:focus,select:focus{border-color:#39456a}
+.tabs,.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips{margin-bottom:18px}
+.tab,.chip{border:1px solid var(--line);background:#0c0f17;color:#a7b1c6;border-radius:999px;padding:8px 13px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.15s}
+.chip{padding:6px 11px;font-size:12px}
+.tab:hover,.chip:hover{border-color:#33405c;color:#fff}
+.tab.on{background:var(--txt);color:#07080d;border-color:var(--txt);font-weight:600}
+.chip.on{background:#1a2238;color:#fff;border-color:#3b4a6f}
+.bar{display:flex;align-items:baseline;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+.bar h2{font-family:Sora;font-size:18px;margin:0;letter-spacing:-.01em}
+.bar span{font-size:12.5px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,#10141f,#0b0e16);border:1px solid #1a2132;border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:13px;transition:.18s}
+.card:hover{border-color:#34405e;transform:translateY(-2px)}
+.ctop{display:flex;gap:11px;align-items:center}
+.ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:Sora;font-weight:700;color:#fff;font-size:14px;flex:none;letter-spacing:-.02em}
+.meta{min-width:0}
+.meta h3{margin:0;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat{font-size:11.5px;color:#7d88a1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.bdg{font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;letter-spacing:.02em}
+.tb{background:#122019;color:#6ee7a8;border:1px solid #1d3a2c}
+.tp{background:#1e1830;color:#c4b5fd;border:1px solid #33265a}
+.pl{background:#10231c;color:#5ee6a0}
+.pb{background:#182030;color:#8ab4ff}
+.ps{background:#241d12;color:#f0c070}
+.cfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plan{font-size:11.5px;color:#7d88a1}
+.prev{background:#161b28;border:1px solid #232b40;color:#dfe5f2;border-radius:9px;padding:6px 10px;font-size:12px;cursor:pointer;font-weight:600;font-family:inherit}
+.prev:hover{background:#1e2537}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--dim);border:1px dashed var(--line);border-radius:16px}
+.sec{padding:56px 0 0}
+.sec h2{font-family:Sora;font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.sec .lead{color:var(--dim);margin:0 0 22px;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{display:block;font-family:Sora;font-size:14px;margin:10px 0 5px}
+.step span{font-size:13px;color:var(--dim)}
+.num{width:28px;height:28px;border-radius:9px;background:#1a2032;color:var(--acc);display:grid;place-items:center;font-family:Sora;font-size:13px;font-weight:700}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pcard{background:linear-gradient(180deg,#10141f,#0b0e16);border:1px solid #1c2334;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pcard.hot{border-color:#3b4d7a;box-shadow:0 0 0 1px #2a3a5e inset,0 20px 50px -30px var(--vio)}
+.pcard h3{margin:0;font-family:Sora;font-size:15px}
+.price{font-family:Sora;font-size:26px;letter-spacing:-.02em}
+.price small{font-size:12px;color:var(--dim);font-weight:500;font-family:Inter}
+.pcard ul{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:6px;font-size:12.5px;color:#a9b3c8}
+.pcard li::before{content:"✓ ";color:var(--acc);font-weight:700}
+.pcard .tg{justify-content:center;margin-top:auto}
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--pan);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--dim)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;font-size:13.5px;color:var(--dim)}
+footer{margin-top:60px;border-top:1px solid #171d2b;padding:26px 0 40px;color:#7d88a1;font-size:12.5px}
+footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.mb{position:fixed;inset:0;z-index:60;background:rgba(3,4,8,.74);backdrop-filter:blur(6px);display:none;overflow:auto;padding:26px 14px}
+.mb.on{display:flex}
+.mbox{background:#0d1119;border:1px solid #232c42;border-radius:20px;max-width:780px;width:100%;margin:auto;padding:20px;position:relative}
+.mclose{position:absolute;top:12px;right:12px;background:#171c2a;border:1px solid #2a3348;color:#cfd6e6;width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px;line-height:1}
+.mgrid{display:grid;grid-template-columns:1fr 290px;gap:18px;margin-top:6px}
+@media(max-width:660px){.mgrid{grid-template-columns:1fr}.nlink{display:none}}
+.mhead{display:flex;gap:12px;align-items:center;padding-right:34px}
+.mhead h3{margin:0;font-family:Sora;font-size:19px;letter-spacing:-.01em}
+.mdesc{font-size:13.5px;color:var(--dim);margin:12px 0 14px}
+.mlist{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;font-size:13px;color:#b4bdd1}
+.mlist li::before{content:"◆ ";color:var(--vio);font-size:10px}
+.mcta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mnote{font-size:11.5px;color:#7d88a1}
+.phone{background:#06080d;border:1px solid #1d2537;border-radius:20px;padding:14px;align-self:start}
+.ptop{display:flex;justify-content:space-between;font-size:10.5px;color:#7d88a1;margin-bottom:12px}
+.pbig{font-family:Sora;font-size:26px;letter-spacing:-.02em}
+.pchg{font-size:12px;color:var(--acc);font-weight:600;margin-bottom:4px}
+.prow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #131a28;font-size:12px}
+.prow b{font-weight:600}
+.prow span{color:#7d88a1;font-size:11.5px}
+.pbtn{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbtn div{text-align:center;background:#131a28;border:1px solid #202a40;border-radius:9px;padding:8px;font-size:12px;font-weight:600;color:#cfd6e6}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>L</i>LARP.MARKET</a>
+  <nav class="nlink"><a href="#market">Market</a><a href="#how">How it works</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a></nav>
+  <div class="sp"></div>
+  <a class="tg" href="https://t.me/coinbasefrauds" target="_blank" rel="noopener">✈ Pay &amp; order on Telegram</a>
+</div></header>
+
+<main id="top"><div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Fictional apps · real scenes</div>
+    <h1>LARP Market</h1>
+    <p class="sub">Browse fictional apps for your next scene — from everyday tools to premium experiences. Every purchase is handled in Telegram.</p>
+    <div class="ctrl">
+      <input class="search" id="q" placeholder="Search apps (e.g. robinhood, binance)…" autocomplete="off">
+      <select id="st"><option value="all">All statuses</option><option value="l">Available</option><option value="b">Beta</option><option value="s">Coming soon</option></select>
+      <select id="sort"><option value="feat">Featured order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section id="market">
+    <div class="bar"><h2 id="catTitle">Crypto &amp; Trading</h2><span id="count"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec" id="how">
+    <h2>From app to scene in 3 steps</h2>
+    <p class="lead">Pick a LARP, set your fictional balances and names, open it on your phone. No real accounts, no real funds.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><b>Choose an app</b><span>Find a familiar banking, trading or lifestyle app in the market and hit Preview.</span></div>
+      <div class="step"><div class="num">2</div><b>Message on Telegram</b><span>Tap any “Pay on Telegram” button. Pick your pass, get access and your scene setup in chat.</span></div>
+      <div class="step"><div class="num">3</div><b>Set the scene</b><span>Customise balances, names and screen look, then record your clip straight from the browser.</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="plans">
+    <h2>Pick your membership</h2>
+    <p class="lead">Start free or unlock every LARP, premium included. All plans are ordered and paid through Telegram: <a href="https://t.me/coinbasefrauds" target="_blank" rel="noopener" style="color:var(--cy)">@coinbasefrauds</a></p>
+    <div class="plans">
+      <div class="pcard"><h3>Free</h3><div class="price">$0<small> / forever</small></div><ul><li>A rotating set of base LARPs</li><li>1 saved scene setup</li><li>Weekly rotation</li></ul><a class="tg" href="https://t.me/coinbasefrauds" target="_blank" rel="noopener">Get Free on Telegram</a></div>
+      <div class="pcard"><h3>Plus</h3><div class="price">$5.95<small> / week</small></div><ul><li>Every base LARP</li><li>3 premium LARPs per week</li><li>Full app access, saved scenes</li></ul><a class="tg" href="https://t.me/coinbasefrauds" target="_blank" rel="noopener">Buy Plus on Telegram</a></div>
+      <div class="pcard hot"><h3>Pro ⭐</h3><div class="price">$7.95<small> / week</small></div><ul><li>Every LARP, base + premium</li><li>No weekly limits</li><li>50 saved scenes · early access</li></ul><a class="tg" href="https://t.me/coinbasefrauds" target="_blank" rel="noopener">Buy Pro on Telegram</a></div>
+      <div class="pcard"><h3>CEO</h3><div class="price">$35.95<small> / month</small></div><ul><li>Everything in Pro</li><li>Casino &amp; wallet bridge scripts</li><li>Unlimited saved scenes</li></ul><a class="tg" href="https://t.me/coinbasefrauds" target="_blank" rel="noopener">Buy CEO on Telegram</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <h2>FAQ</h2>
+    <p class="lead">Quick answers about scenes, plans and payment.</p>
+    <div class="faq">
+      <details open><summary>How do I pay?</summary><p>Every plan and every app is ordered through Telegram. Message <a href="https://t.me/coinbasefrauds" target="_blank" rel="noopener" style="color:var(--cy)">t.me/coinbasefrauds</a>, say which app or plan you want, and you’ll get access and setup instructions in chat.</p></details>
+      <details><summary>Are balances and transactions real?</summary><p>No. All balances, prices, transactions and accounts are fictional. Scenes never connect to a real bank, broker or wallet.</p></details>
+      <details><summary>Base vs Premium?</summary><p>Base LARPs are the everyday set (Cash App, PayPal, Robinhood, Airbnb…). Premium LARPs are the higher-end scenes (TradingView, Binance, Porsche, Emirates…) and are unlocked with Pro and CEO.</p></details>
+      <details><summary>What is included with Pro?</summary><p>Every base and premium LARP with no weekly limit, 50 saved scenes, early access to new apps and priority support.</p></details>
+      <details><summary>Can I use it on my phone?</summary><p>Yes — everything runs in the browser on phones, tablets and computers. Use your device’s screen recorder to capture a scene.</p></details>
+    </div>
+  </section>
+</div></main>
+
+<footer><div class="wrap">
+  <span>© 2026 LARP.MARKET · Fictional simulations. No real accounts or funds.</span>
+  <span><a href="https://t.me/coinbasefrauds" target="_blank" rel="noopener" style="color:var(--cy)">Support &amp; orders: t.me/coinbasefrauds</a></span>
+</div></footer>
+
+<div class="mb" id="mb" aria-hidden="true"><div class="mbox" id="mbox"></div></div>
+
+<script>
+var CATS=[["all","All"],["trading","Crypto & Trading"],["banking","Banking & Payments"],["wallets","Wallets"],["lifestyle","Lifestyle"],["betting","Sports Betting"],["business","Business"],["creator","Creator"],["mobile","Mobile Apps"],["career","Career"]];
+var RAW=[
+["TradingView","trading","p","s"],["Robinhood","trading","b","l"],["Coinbase","trading","b","s"],["Axiom Terminal","trading","p","l"],["AXIOM Trade","trading","p","s"],["Binance","trading","p","s"],["MetaTrader","trading","p","s"],["Bybit","trading","p","s"],["KuCoin","trading","b","s"],["Fomo","trading","b","l"],["Tradovate","trading","p","s"],["Hyperliquid","trading","p","s"],
+["Cash App","banking","b","l"],["PayPal","banking","b","l"],["Chase","banking","b","b"],["Bank of America","banking","b","s"],["Chime","banking","b","l"],["Apple Pay","banking","p","l"],["Revolut","banking","b","s"],["Wise","banking","b","b"],
+["MetaMask","wallets","b","l"],["Phantom","wallets","p","l"],["Trust Wallet","wallets","b","s"],["Ledger Live","wallets","p","b"],
+["Airbnb","lifestyle","b","l"],["Booking.com","lifestyle","p","b"],["Uber","lifestyle","b","s"],["Chrono24","lifestyle","p","l"],["BMW","lifestyle","p","l"],["Lamborghini","lifestyle","p","s"],["Porsche","lifestyle","p","l"],["Emirates","lifestyle","p","b"],
+["DraftKings","betting","p","l"],["FanDuel","betting","p","l"],["PrizePicks","betting","p","b"],["Kalshi","betting","p","s"],
+["Shopify","business","p","l"],["Amazon Seller Central","business","p","b"],["Meta Ads","business","p","l"],["Google Ads","business","p","s"],["App Store Connect","business","p","s"],["Stripe Dashboard","business","b","l"],
+["Fanvue","creator","p","l"],["Patreon","creator","b","l"],["YouTube Studio","creator","p","b"],["Twitch Panel","creator","b","s"],
+["Gmail","mobile","b","l"],["Instagram DM","mobile","b","l"],["WhatsApp","mobile","b","b"],["TikTok Studio","mobile","p","s"],
+["LinkedIn","career","b","l"],["Upwork","career","b","b"],["Indeed Offers","career","b","s"]
+];
+var APPS=RAW.map(function(r,i){return{n:r[0],c:r[1],t:r[2],s:r[3],i:i,seed:i*7919+13}});
+var ROWS={trading:[["BTC / USD","$97,412","+2.14%"],["ETH / USD","$3,486","+1.08%"],["SOL / USD","$214.90","-0.62%"]],banking:[["Cash App","+$1,250.00","Deposit"],["Apple Pay","-$86.40","Groceries"],["Transfer","-$2,400.00","Rent"]],wallets:[["Ethereum","14.82 ETH","$51,661"],["USDC","12,400.00","$12,400"],["Base","2.14 ETH","Gas $0.06"]],lifestyle:[["Trip · Lisbon","Mar 14–21","Confirmed"],["Reservation","Aman Tokyo","2 nights"],["Garage","911 Turbo S","Ready"]],betting:[["Lakers ML","-110","$500"],["Chiefs -3.5","-105","$250"],["Parlay · 3 legs","+640","$120"]],business:[["Revenue today","$4,218.55","+12.4%"],["Orders","37","6 to ship"],["Ad spend","$612.20","ROAS 3.8x"]],creator:[["This month","$8,940.00","+22%"],["Subscribers","1,204","+38"],["Tips","$460.00","Live"]],mobile:[["Inbox","3 unread","Gmail"],["Instagram","12 DMs","Requests"],["Calendar","2 events","Today"]],career:[["Offer","$145,000 · Sr. PM","Remote"],["Messages","4 recruiters","Unread"],["Profile","Viewed 38×","This week"]]};
+var GRAD=["linear-gradient(135deg,#7c5cff,#22d3ee)","linear-gradient(135deg,#f97316,#ef4444)","linear-gradient(135deg,#10b981,#06b6d4)","linear-gradient(135deg,#f43f5e,#a855f7)","linear-gradient(135deg,#eab308,#f97316)","linear-gradient(135deg,#3b82f6,#8b5cf6)"];
+var TIER={b:"Base",p:"Premium"},ST={l:"Available",b:"Beta",s:"Coming soon"};
+function hash(st){var h=0;for(var i=0;i<st.length;i++)h=(h*31+st.charCodeAt(i))>>>0;return h}
+function ini(n){var w=n.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean);var s=w.length>1?w[0][0]+w[1][0]:n.slice(0,2);return s.toUpperCase()}
+function rng(sd){var s=(sd>>>0)||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function spark(seed){var r=rng(seed),p=100,a=[],i;for(i=0;i<36;i++){p+=(r()-.44)*6;a.push(p)}var mn=Math.min.apply(null,a),mx=Math.max.apply(null,a);var pts=a.map(function(v,i){return (i/35*300).toFixed(1)+","+(80-((v-mn)/((mx-mn)||1)*62+9)).toFixed(1)}).join(" ");return '<svg viewBox="0 0 300 90" preserveAspectRatio="none" width="100%" height="84"><defs><linearGradient id="g'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7a8" stop-opacity=".35"/><stop offset="1" stop-color="#6ee7a8" stop-opacity="0"/></linearGradient></defs><polygon points="0,90 '+pts+' 300,90" fill="url(#g'+seed+')"/><polyline points="'+pts+'" fill="none" stroke="#6ee7a8" stroke-width="2"/></svg>'}
+function catName(c){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===c)return CATS[i][1];return c}
+var state={q:"",cat:"all",tier:"all",st:"all",sort:"feat"};
+var qp=new URLSearchParams(location.search);
+if(qp.get("category")&&CATS.some(function(x){return x[0]===qp.get("category")}))state.cat=qp.get("category");
+var tabsEl=document.getElementById("tabs"),chipsEl=document.getElementById("chips"),gridEl=document.getElementById("grid");
+function drawControls(){
+  var t=[["all","All LARPs"],["b","Base"],["p","Premium"]];
+  tabsEl.innerHTML=t.map(function(x){return '<button class="tab'+(state.tier===x[0]?" on":"")+'" data-t="'+x[0]+'">'+x[1]+'</button>'}).join("");
+  chipsEl.innerHTML=CATS.map(function(x){return '<button class="chip'+(state.cat===x[0]?" on":"")+'" data-c="'+x[0]+'">'+x[1]+'</button>'}).join("");
+  Array.prototype.forEach.call(tabsEl.children,function(b){b.onclick=function(){state.tier=b.getAttribute("data-t");render()}});
+  Array.prototype.forEach.call(chipsEl.children,function(b){b.onclick=function(){state.cat=b.getAttribute("data-c");render()}});
+}
+function render(){
+  drawControls();
+  var q=state.q.trim().toLowerCase();
+  var list=APPS.filter(function(a){if(state.cat!=="all"&&a.c!==state.cat)return false;if(state.tier!=="all"&&a.t!==state.tier)return false;if(state.st!=="all"&&a.s!==state.st)return false;if(q&&a.n.toLowerCase().indexOf(q)<0)return false;return true});
+  if(state.sort==="az")list.sort(function(a,b){return a.n.localeCompare(b.n)});
+  if(state.sort==="za")list.sort(function(a,b){return b.n.localeCompare(a.n)});
+  if(state.sort==="feat")list.sort(function(a,b){var so={l:0,b:1,s:2};return (a.t===b.t?so[a.s]-so[b.s]:(a.t==="p"?-1:1))});
+  var soon=list.filter(function(a){return a.s==="s"}).length;
+  document.getElementById("catTitle").textContent=catName(state.cat);
+  document.getElementById("count").textContent=list.length+" apps · "+soon+" coming soon";
+  if(!list.length){gridEl.innerHTML='<div class="empty">No apps match those filters. Clear the search or pick “All LARPs”.</div>';return}
+  gridEl.innerHTML=list.map(function(a){
+    var h=hash(a.n),g=GRAD[h%GRAD.length],plan=a.t==="b"?(a.s==="l"?"Free rotation · Plus & up":"Plus & up"):(a.t==="p"?"Pro & up":"Plus & up");
+    return '<article class="card"><div class="ctop"><div class="ic" style="background:'+g+'">'+ini(a.n)+'</div><div class="meta"><h3>'+a.n+'</h3><span class="cat">'+catName(a.c)+'</span></div></div><div class="tags"><span class="bdg '+(a.t==="p"?"tp":"tb")+'">'+TIER[a.t]+'</span><span class="bdg '+(a.s==="b"?"pb":a.s==="s"?"ps":"pl")+'">'+ST[a.s]+'</span></div><div class="cfoot"><span class="plan">'+plan+'</span><button class="prev" data-i="'+a.i+'">Preview →</button></div></article>'
+  }).join("");
+  Array.prototype.forEach.call(gridEl.querySelectorAll(".prev"),function(b){b.onclick=function(){openModal(APPS[+b.getAttribute("data-i")])}});
+}
+function openModal(a){
+  var h=hash(a.n),g=GRAD[h%GRAD.length],rows=ROWS[a.c],val=(2800+h%94000);
+  var chg=((h%180)/100+0.42).toFixed(2);
+  var plan=a.t==="b"?(a.s==="l"?"Included with Free rotation, Plus, Pro and CEO.":"Unlocks with Plus and up."):"Unlocks with Pro and CEO.";
+  var rowsHtml=rows.map(function(r){return '<div class="prow"><div><b>'+r[0]+'</b><br><span>'+r[2]+'</span></div><div style="text-align:right"><b>'+r[1]+'</b></div></div>'}).join("");
+  document.getElementById("mbox").innerHTML='<button class="mclose" id="mx">✕</button><div class="mhead"><div class="ic" style="background:'+g+'">'+ini(a.n)+'</div><div><h3>'+a.n+'</h3><span class="cat">'+catName(a.c)+'</span></div><span class="bdg '+(a.t==="p"?"tp":"tb")+'" style="margin-left:6px">'+TIER[a.t]+' · '+ST[a.s]+'</span></div><div class="mgrid"><div><p class="mdesc">A fictional <b>'+a.n+'</b> scene for your next clip: realistic layout, editable balances and names, works on phone and desktop. All numbers are simulated.</p><ul class="mlist"><li>Scene editor: display name, sample balance, screen look</li><li>Phone + desktop versions ready</li><li>Saved setups stay in “My LARPs”</li><li>'+plan+'</li></ul><div class="mcta"><a class="tg" href="https://t.me/coinbasefrauds" target="_blank" rel="noopener">Get '+a.n+' on Telegram →</a></div><div class="mnote" style="margin-top:9px">Payment and delivery are handled in Telegram: t.me/coinbasefrauds</div></div><div class="phone"><div class="ptop"><span>9:41</span><span>'+a.n.toUpperCase()+'</span><span>●●●</span></div><div class="cat">Portfolio value</div><div class="pbig">$'+val.toLocaleString()+'</div><div class="pchg">+'+chg+'% today · simulated</div>'+spark(a.seed)+'<div style="margin-top:8px">'+rowsHtml+'</div><div class="pbtn"><div>Deposit</div><div>Send</div></div></div></div>';
+  var mb=document.getElementById("mb");mb.classList.add("on");mb.setAttribute("aria-hidden","false");
+  document.getElementById("mx").onclick=closeM;
+  mb.onclick=function(e){if(e.target===mb)closeM()};
+}
+function closeM(){var mb=document.getElementById("mb");mb.classList.remove("on");mb.setAttribute("aria-hidden","true")}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
+document.getElementById("q").oninput=function(e){state.q=e.target.value;render()};
+document.getElementById("st").onchange=function(e){state.st=e.target.value;render()};
+document.getElementById("sort").onchange=function(e){state.sort=e.target.value;render()};
+render();
+</script>
+</body>
+</html>
